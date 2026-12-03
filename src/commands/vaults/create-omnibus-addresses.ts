@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class CreateOmnibusAddresses extends FireblocksBaseCommand {
   static summary = 'Create omnibus deposit addresses'
 
-  static description = 'Creates a batch of deposit addresses for the omnibus account of the given vault account, protocol and asset.\n**Note:** This endpoint is currently in beta and might be subject to changes.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.\n\nOperation ID: createOmnibusAddresses\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/createOmnibusAddresses'
+  static description = 'Creates a batch of deposit addresses for the omnibus account of the given vault account, protocol and asset.\n**Note:** This endpoint is currently in early availability and might be subject to changes.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.\n\nOperation ID: createOmnibusAddresses\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/createOmnibusAddresses'
 
   static enableJsonFlag = false
 
