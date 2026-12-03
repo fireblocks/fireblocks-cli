@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetOmnibusAddresses extends FireblocksBaseCommand {
   static summary = 'List omnibus deposit addresses'
 
-  static description = 'Returns a page of the deposit addresses of the omnibus account of the given vault account, protocol and asset, ordered by index, highest first.\n**Note:** This endpoint is currently in beta and might be subject to changes.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nOperation ID: getOmnibusAddresses\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/getOmnibusAddresses'
+  static description = 'Returns a page of the deposit addresses of the omnibus account of the given vault account, protocol and asset, ordered by index, highest first.\n**Note:** This endpoint is currently in early availability and might be subject to changes.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nOperation ID: getOmnibusAddresses\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/getOmnibusAddresses'
 
   static enableJsonFlag = false
 
