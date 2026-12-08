@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetAccessRegistryCurrentState extends FireblocksBaseCommand {
   static summary = 'Get the current state of addresses in an access registry'
 
-  static description = 'Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.\n\nOperation ID: getAccessRegistryCurrentState\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getAccessRegistryCurrentState'
+  static description = 'DEPRECATED - Please use the \`/tokenization/access_registries/{id}/addresses\` endpoint. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.\n\nOperation ID: getAccessRegistryCurrentState\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getAccessRegistryCurrentState'
 
   static enableJsonFlag = false
 

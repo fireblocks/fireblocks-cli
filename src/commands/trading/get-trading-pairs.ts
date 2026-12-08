@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetTradingPairs extends FireblocksBaseCommand {
   static summary = 'Get trading pairs'
 
-  static description = 'Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.\n\nA provider can return several rows for one pair, one per side and per connected account, each with its own \`tradeClass\`. Rows may use the wildcard \`*\` asset ID or the \`BOTH\` side and are returned unexpanded (see the \`baseAsset\`, \`side\` and \`baseChain\` filters for how they match).\n\n**Examples**\n  - Which providers support ETH/USDC: \`?baseAsset=ETH&quoteAsset=USDC\`. Add \`providerId\` to check one provider; an empty \`data\` array means it does not support the pair.\n  - All pairs of one account: \`?providerId=ACME&accountId=\`. Page through large results with \`pageSize\` and \`pageCursor\`.\n  - Everything you can buy with euro: \`?baseAsset=EUR&tradeClass=ON_RAMP\`.\n\n**Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nFor detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes).\n\nOperation ID: getTradingPairs\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Trading/getTradingPairs'
+  static description = 'Retrieve the base/quote trading pairs supported by the tenant\'s trading providers. All filters are optional and combined with AND.\n\nA provider can return several rows for one pair, one per side and per connected account, each with its own \`tradeClass\`. Rows may use the wildcard \`*\` asset ID or the \`BOTH\` side and are returned unexpanded (see the \`baseAsset\`, \`side\` and \`baseChain\` filters for how they match).\n\n**Examples**\n  - Which providers support ETH/USDC: \`?baseAsset=ETH&quoteAsset=USDC\`. Add \`providerId\` to check one provider; an empty \`data\` array means it does not support the pair.\n  - All pairs of one account: \`?providerId=ACME&accountId=\`. Page through large results with \`pageSize\` and \`pageCursor\`.\n  - Everything you can buy with euro: \`?baseAsset=EUR&tradeClass=ON_RAMP\`.\n  - Symbol pairs for OTC across all accounts: \`?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET\`.\n  - Accounts supporting a symbol pair: \`?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD\`.\n\n**Aggregation:** \`aggregateBy\` collapses rows into one entry per distinct pair. On an aggregated field the response value is \`~\` ("some") when the group spans more than one distinct value, and the real value when it spans exactly one. \`~\` is output-only and is never a valid filter value.\n\n**Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nFor detailed information about error codes and troubleshooting, please refer to our [API Error Codes documentation](https://developers.fireblocks.com/reference/api-error-codes).\n\nOperation ID: getTradingPairs\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Trading/getTradingPairs'
 
   static enableJsonFlag = false
 
@@ -20,6 +20,12 @@ export default class GetTradingPairs extends FireblocksBaseCommand {
     }),
     'quote-chain': Flags.string({
       description: 'Filter by quote asset blockchain \`legacyId\` (e.g. \`ETH\`, \`BASECHAIN_ETH\`, \`SOL\`). Matches both concrete-asset rows and \`*\` rows on that chain.',
+    }),
+    'base-symbol': Flags.string({
+      description: 'Filter by base asset display symbol (exact match, case-sensitive). \`~\` and \`*\` are not valid filter values.',
+    }),
+    'quote-symbol': Flags.string({
+      description: 'Filter by quote asset display symbol (exact match, case-sensitive). \`~\` and \`*\` are not valid filter values.',
     }),
     'base-rail': Flags.string({
       description: 'Filter by base asset transfer rail.',
@@ -47,6 +53,9 @@ export default class GetTradingPairs extends FireblocksBaseCommand {
     }),
     'max': Flags.string({
       description: 'An order-size filter, not a bound on the result. Only returns pairs whose own \`max\` field (the largest base-asset amount the pair accepts) is at least this value. For example, \`max=1000\` returns pairs with a \`max\` of 1000 or more.',
+    }),
+    'aggregate-by': Flags.string({
+      description: 'Collapse results into one entry per distinct pair along the given dimensions. Repeat the parameter to combine dimensions. See \`TradingPairAggregation\`. The returned cursor is bound to the aggregation mode; a cursor used with a different \`aggregateBy\` is rejected.',
     }),
     'page-size': Flags.integer({
       description: 'Page size for pagination.',
@@ -87,6 +96,12 @@ export default class GetTradingPairs extends FireblocksBaseCommand {
     if (flags['quote-chain'] !== undefined && flags['quote-chain'] !== null) {
       queryParams['quoteChain'] = String(flags['quote-chain'])
     }
+    if (flags['base-symbol'] !== undefined && flags['base-symbol'] !== null) {
+      queryParams['baseSymbol'] = String(flags['base-symbol'])
+    }
+    if (flags['quote-symbol'] !== undefined && flags['quote-symbol'] !== null) {
+      queryParams['quoteSymbol'] = String(flags['quote-symbol'])
+    }
     if (flags['base-rail'] !== undefined && flags['base-rail'] !== null) {
       queryParams['baseRail'] = String(flags['base-rail'])
     }
@@ -113,6 +128,9 @@ export default class GetTradingPairs extends FireblocksBaseCommand {
     }
     if (flags['max'] !== undefined && flags['max'] !== null) {
       queryParams['max'] = String(flags['max'])
+    }
+    if (flags['aggregate-by'] !== undefined && flags['aggregate-by'] !== null) {
+      queryParams['aggregateBy'] = String(flags['aggregate-by'])
     }
     if (flags['page-size'] !== undefined && flags['page-size'] !== null) {
       queryParams['pageSize'] = String(flags['page-size'])

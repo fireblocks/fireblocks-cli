@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetApprovalKeys extends FireblocksBaseCommand {
   static summary = 'List approval keys'
 
-  static description = 'List the approval public keys registered for the specified API user.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.\n\nOperation ID: getApprovalKeys\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovalKeys'
+  static description = 'List the approval public keys registered for the specified API user.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.\n\nOperation ID: getApprovalKeys\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovalKeys'
 
   static enableJsonFlag = false
 

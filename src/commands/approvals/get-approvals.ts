@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetApprovals extends FireblocksBaseCommand {
   static summary = 'List approval requests'
 
-  static description = 'Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.\n\nThe response is scoped to the authenticated user by default. Pass \`userId\` to read another user\'s queue, or \`includeAllUsers=true\` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.\n\nSet \`quorumStatusMode=SUMMARY\` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see \`GET /approvals/{requestId}\`.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.\n\nOperation ID: getApprovals\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovals'
+  static description = 'Retrieve the pending approval requests the authenticated API user is eligible to act on, including requests the user has already approved that are still pending overall.\n\nThe response is scoped to the authenticated user by default. Pass \`userId\` to read another user\'s queue, or \`includeAllUsers=true\` to read every pending request in the workspace. Both require an Admin, Non-Signing Admin, Security Admin or Security Auditor role and are rejected with 403 otherwise.\n\nSet \`quorumStatusMode=SUMMARY\` to include each request\'s approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see \`GET /approvals/{requestId}\`.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.\n\nOperation ID: getApprovals\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovals'
 
   static enableJsonFlag = false
 
@@ -29,7 +29,7 @@ export default class GetApprovals extends FireblocksBaseCommand {
       default: 20,
     }),
     'page-cursor': Flags.string({
-      description: 'Cursor returned from the previous response (the \`next\` field) to fetch the next page.',
+      description: 'Cursor from a previous response. Pass the \`next\` value to fetch the next page, or the \`prev\` value to fetch the previous page. Omit it for the first page.',
     }),
     'include-headers': Flags.boolean({
       description: 'Include spec-defined response headers in output',

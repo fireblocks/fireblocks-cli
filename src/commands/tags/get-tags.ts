@@ -10,7 +10,7 @@ export default class GetTags extends FireblocksBaseCommand {
 
   static flags = {
     'page-cursor': Flags.string({
-      description: 'Page cursor to get the next page.',
+      description: 'Page cursor to get the next page. Pass the \`next\` value of a page to get the page after it, or the \`prev\` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.',
     }),
     'page-size': Flags.string({
       description: 'Maximum number of items in the page',

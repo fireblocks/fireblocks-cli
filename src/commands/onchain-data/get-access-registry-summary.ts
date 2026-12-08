@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetAccessRegistrySummary extends FireblocksBaseCommand {
   static summary = 'Summary of access registry state'
 
-  static description = 'Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.\n\nOperation ID: getAccessRegistrySummary\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getAccessRegistrySummary'
+  static description = 'DEPRECATED - Please use the \`/tokenization/access_registries/{id}/summary\` endpoint. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.\n\nOperation ID: getAccessRegistrySummary\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getAccessRegistrySummary'
 
   static enableJsonFlag = false
 

@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetOnchainTransactions extends FireblocksBaseCommand {
   static summary = 'Fetch onchain transactions for a contract'
 
-  static description = 'Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.\n\nOperation ID: getOnchainTransactions\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getOnchainTransactions'
+  static description = 'DEPRECATED - Please use the \`/tokenization/tokens/{id}/transactions\` endpoint. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.\n\nOperation ID: getOnchainTransactions\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getOnchainTransactions'
 
   static enableJsonFlag = false
 

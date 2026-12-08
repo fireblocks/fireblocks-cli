@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetLatestBalancesForContract extends FireblocksBaseCommand {
   static summary = 'Get latest balances for all addresses holding tokens from a contract'
 
-  static description = 'Returns the latest balance for each unique address with support for numeric balance sorting. The \`prev\` cursor is reserved for future support.\n\nOperation ID: getLatestBalancesForContract\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getLatestBalancesForContract'
+  static description = 'DEPRECATED - Please use the \`/tokenization/tokens/{id}/balances\` endpoint. If you filter by \`accountAddress\`, use the \`/tokenization/tokens/{id}/balances/{accountAddress}\` endpoint instead. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns the latest balance for each unique address with support for numeric balance sorting. The \`prev\` cursor is reserved for future support.\n\nOperation ID: getLatestBalancesForContract\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getLatestBalancesForContract'
 
   static enableJsonFlag = false
 
