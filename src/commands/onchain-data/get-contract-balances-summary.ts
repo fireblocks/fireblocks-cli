@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetContractBalancesSummary extends FireblocksBaseCommand {
   static summary = 'Get summary for the token contract'
 
-  static description = 'Returns the total number of unique addresses holding balances and the total supply for the specified contract.\n\nOperation ID: getContractBalancesSummary\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getContractBalancesSummary'
+  static description = 'DEPRECATED - Please use the \`/tokenization/tokens/{id}/summary\` endpoint. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns the total number of unique addresses holding balances and the total supply for the specified contract.\n\nOperation ID: getContractBalancesSummary\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getContractBalancesSummary'
 
   static enableJsonFlag = false
 

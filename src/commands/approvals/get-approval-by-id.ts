@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetApprovalById extends FireblocksBaseCommand {
   static summary = 'Get a single approval request'
 
-  static description = 'Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s \`quorumStatus\`.\n\nBecause this endpoint addresses one request, it accepts \`quorumStatusMode=FULL\`, which adds the participating approvers and their individual approval state.\n\n\`userStatus\` reflects the authenticated user by default. Pass \`userId\` to report it for another user instead.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.\n\nOperation ID: getApprovalById\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovalById'
+  static description = 'Retrieve full detail for a single approval request by ID, including the payload to sign and, when requested, the request\'s \`quorumStatus\`.\n\nBecause this endpoint addresses one request, it accepts \`quorumStatusMode=FULL\`, which adds the participating approvers and their individual approval state.\n\n\`userStatus\` reflects the authenticated user by default. Pass \`userId\` to report it for another user instead.\n\nEndpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.\n\nOperation ID: getApprovalById\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Approvals/getApprovalById'
 
   static enableJsonFlag = false
 

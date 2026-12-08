@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class GetContractBalanceHistory extends FireblocksBaseCommand {
   static summary = 'Get historical balance data for a specific account in a contract'
 
-  static description = 'Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.\n\nOperation ID: getContractBalanceHistory\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getContractBalanceHistory'
+  static description = 'DEPRECATED - Please use the \`/tokenization/tokens/{id}/balances/{accountAddress}/history\` endpoint. To find the token link ID (\`{id}\`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).\nReturns the paginated balance history of the specified account in a contract with optional date range and interval filtering.\n\nOperation ID: getContractBalanceHistory\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Onchain%20Data/getContractBalanceHistory'
 
   static enableJsonFlag = false
 

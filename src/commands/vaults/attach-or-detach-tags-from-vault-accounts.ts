@@ -4,7 +4,7 @@ import {FireblocksBaseCommand} from '../../lib/base-command.js'
 export default class AttachOrDetachTagsFromVaultAccounts extends FireblocksBaseCommand {
   static summary = 'Attach or detach tags from vault accounts'
 
-  static description = 'Attach or detach one or more tags from the requested vault accounts.\nEndpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.\n\nOperation ID: attachOrDetachTagsFromVaultAccounts\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/attachOrDetachTagsFromVaultAccounts'
+  static description = 'Attach or detach one or more tags from the requested vault accounts.\nEndpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.\n\nOperation ID: attachOrDetachTagsFromVaultAccounts\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/attachOrDetachTagsFromVaultAccounts'
 
   static enableJsonFlag = false
 
