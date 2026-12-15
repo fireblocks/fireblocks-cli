@@ -21,6 +21,10 @@ export default class ListBlockchains extends FireblocksBaseCommand {
     'ids': Flags.string({
       description: 'A list of blockchain IDs (max 100)',
     }),
+    'sla-level': Flags.string({
+      description: 'Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.\n',
+      options: ['BASIC', 'STANDARD'],
+    }),
     'page-cursor': Flags.string({
       description: 'Page cursor to fetch',
     }),
@@ -59,6 +63,9 @@ export default class ListBlockchains extends FireblocksBaseCommand {
     }
     if (flags['ids'] !== undefined && flags['ids'] !== null) {
       queryParams['ids'] = String(flags['ids'])
+    }
+    if (flags['sla-level'] !== undefined && flags['sla-level'] !== null) {
+      queryParams['slaLevel'] = String(flags['sla-level'])
     }
     if (flags['page-cursor'] !== undefined && flags['page-cursor'] !== null) {
       queryParams['pageCursor'] = String(flags['page-cursor'])
