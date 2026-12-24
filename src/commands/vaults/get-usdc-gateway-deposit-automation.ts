@@ -1,10 +1,10 @@
 import {Flags} from '@oclif/core'
 import {FireblocksBaseCommand} from '../../lib/base-command.js'
 
-export default class GetUsdcGatewayWalletInfoBeta extends FireblocksBaseCommand {
-  static summary = 'Get USDC Gateway wallet info'
+export default class GetUsdcGatewayDepositAutomation extends FireblocksBaseCommand {
+  static summary = 'Read the USDC Gateway deposit automations for a vault account'
 
-  static description = 'Returns the USDC Gateway wallet information associated with the given vault account.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nOperation ID: getUsdcGatewayWalletInfoBeta\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/getUsdcGatewayWalletInfoBeta'
+  static description = 'Returns the USDC Gateway deposit automations configured for the given vault account.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.\n\nOperation ID: getUsdcGatewayDepositAutomation\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/getUsdcGatewayDepositAutomation'
 
   static enableJsonFlag = false
 
@@ -20,13 +20,13 @@ export default class GetUsdcGatewayWalletInfoBeta extends FireblocksBaseCommand 
   }
 
   static method = 'GET'
-  static path = '/v1/vault/accounts/{vaultAccountId}/usdc_gateway'
-  static operationId = 'getUsdcGatewayWalletInfoBeta'
+  static path = '/v1/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation'
+  static operationId = 'getUsdcGatewayDepositAutomation'
   static isEa = false
   static responseHeaders: string[] = ["X-Request-ID"]
 
   async run(): Promise<unknown> {
-    const {flags} = await this.parse(GetUsdcGatewayWalletInfoBeta)
+    const {flags} = await this.parse(GetUsdcGatewayDepositAutomation)
 
 
     const headers: Record<string, string> = {}
@@ -37,7 +37,7 @@ export default class GetUsdcGatewayWalletInfoBeta extends FireblocksBaseCommand 
 
     const result = await this.makeRequest(
       'GET',
-      '/v1/vault/accounts/{vaultAccountId}/usdc_gateway',
+      '/v1/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation',
       {
         headers,
         pathParams,

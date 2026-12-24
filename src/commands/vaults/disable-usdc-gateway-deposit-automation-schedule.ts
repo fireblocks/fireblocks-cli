@@ -1,10 +1,10 @@
 import {Flags} from '@oclif/core'
 import {FireblocksBaseCommand} from '../../lib/base-command.js'
 
-export default class DisableUsdcGatewayDepositAutomationScheduleBeta extends FireblocksBaseCommand {
+export default class DisableUsdcGatewayDepositAutomationSchedule extends FireblocksBaseCommand {
   static summary = 'Stop a USDC Gateway deposit automation\'s schedule'
 
-  static description = 'Stops the schedule for an existing deposit automation. The automation itself stays configured, only its schedule stops. Turn it back on later with PATCH, without setting up the automation again from scratch.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: disableUsdcGatewayDepositAutomationScheduleBeta\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/disableUsdcGatewayDepositAutomationScheduleBeta'
+  static description = 'Stops the schedule for an existing deposit automation. The automation itself stays configured, only its schedule stops. Turn it back on later with PATCH, without setting up the automation again from scratch.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: disableUsdcGatewayDepositAutomationSchedule\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/disableUsdcGatewayDepositAutomationSchedule'
 
   static enableJsonFlag = false
 
@@ -25,12 +25,12 @@ export default class DisableUsdcGatewayDepositAutomationScheduleBeta extends Fir
 
   static method = 'DELETE'
   static path = '/v1/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId}'
-  static operationId = 'disableUsdcGatewayDepositAutomationScheduleBeta'
+  static operationId = 'disableUsdcGatewayDepositAutomationSchedule'
   static isEa = false
   static responseHeaders: string[] = ["X-Request-ID"]
 
   async run(): Promise<unknown> {
-    const {flags} = await this.parse(DisableUsdcGatewayDepositAutomationScheduleBeta)
+    const {flags} = await this.parse(DisableUsdcGatewayDepositAutomationSchedule)
 
 
     const headers: Record<string, string> = {}
