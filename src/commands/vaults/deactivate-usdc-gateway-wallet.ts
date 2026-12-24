@@ -1,10 +1,10 @@
 import {Flags} from '@oclif/core'
 import {FireblocksBaseCommand} from '../../lib/base-command.js'
 
-export default class ActivateUsdcGatewayWalletBeta extends FireblocksBaseCommand {
-  static summary = 'Activate a USDC Gateway wallet'
+export default class DeactivateUsdcGatewayWallet extends FireblocksBaseCommand {
+  static summary = 'Deactivate a USDC Gateway wallet'
 
-  static description = 'Activates the USDC Gateway wallet associated with the given vault account. If the wallet does not yet exist it is created in an activated state.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: activateUsdcGatewayWalletBeta\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/activateUsdcGatewayWalletBeta'
+  static description = 'Deactivates the USDC Gateway wallet associated with the given vault account.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: deactivateUsdcGatewayWallet\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/deactivateUsdcGatewayWallet'
 
   static enableJsonFlag = false
 
@@ -20,13 +20,13 @@ export default class ActivateUsdcGatewayWalletBeta extends FireblocksBaseCommand
   }
 
   static method = 'POST'
-  static path = '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/activate'
-  static operationId = 'activateUsdcGatewayWalletBeta'
+  static path = '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/deactivate'
+  static operationId = 'deactivateUsdcGatewayWallet'
   static isEa = false
   static responseHeaders: string[] = ["X-Request-ID"]
 
   async run(): Promise<unknown> {
-    const {flags} = await this.parse(ActivateUsdcGatewayWalletBeta)
+    const {flags} = await this.parse(DeactivateUsdcGatewayWallet)
 
 
     const headers: Record<string, string> = {}
@@ -38,11 +38,11 @@ export default class ActivateUsdcGatewayWalletBeta extends FireblocksBaseCommand
     pathParams['vaultAccountId'] = String(flags['vault-account-id'])
 
 
-    await this.confirmOrAbort('POST', '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/activate')
+    await this.confirmOrAbort('POST', '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/deactivate')
 
     const result = await this.makeRequest(
       'POST',
-      '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/activate',
+      '/v1/vault/accounts/{vaultAccountId}/usdc_gateway/deactivate',
       {
         headers,
         pathParams,

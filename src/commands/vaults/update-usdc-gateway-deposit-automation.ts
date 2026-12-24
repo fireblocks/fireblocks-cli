@@ -1,10 +1,10 @@
 import {Flags} from '@oclif/core'
 import {FireblocksBaseCommand} from '../../lib/base-command.js'
 
-export default class UpdateUsdcGatewayDepositAutomationBeta extends FireblocksBaseCommand {
+export default class UpdateUsdcGatewayDepositAutomation extends FireblocksBaseCommand {
   static summary = 'Change a USDC Gateway deposit automation'
 
-  static description = 'Changes an existing USDC Gateway deposit automation for a vault account.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: updateUsdcGatewayDepositAutomationBeta\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/updateUsdcGatewayDepositAutomationBeta'
+  static description = 'Changes an existing USDC Gateway deposit automation for a vault account.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: updateUsdcGatewayDepositAutomation\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/updateUsdcGatewayDepositAutomation'
 
   static enableJsonFlag = false
 
@@ -29,12 +29,12 @@ export default class UpdateUsdcGatewayDepositAutomationBeta extends FireblocksBa
 
   static method = 'PATCH'
   static path = '/v1/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId}'
-  static operationId = 'updateUsdcGatewayDepositAutomationBeta'
+  static operationId = 'updateUsdcGatewayDepositAutomation'
   static isEa = false
   static responseHeaders: string[] = ["X-Request-ID"]
 
   async run(): Promise<unknown> {
-    const {flags} = await this.parse(UpdateUsdcGatewayDepositAutomationBeta)
+    const {flags} = await this.parse(UpdateUsdcGatewayDepositAutomation)
 
     let body: Record<string, unknown> | undefined
     if (flags.data) {

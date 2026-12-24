@@ -1,10 +1,10 @@
 import {Flags} from '@oclif/core'
 import {FireblocksBaseCommand} from '../../lib/base-command.js'
 
-export default class SetUsdcGatewayDepositAutomationBeta extends FireblocksBaseCommand {
+export default class SetUsdcGatewayDepositAutomation extends FireblocksBaseCommand {
   static summary = 'Set up a USDC Gateway deposit automation for a vault account'
 
-  static description = 'Turns on automatic deposits into the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an error if an automation already exists for this vault account and asset. Use PATCH to change it instead.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: setUsdcGatewayDepositAutomationBeta\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/setUsdcGatewayDepositAutomationBeta'
+  static description = 'Turns on automatic deposits into the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an error if an automation already exists for this vault account and asset. Use PATCH to change it instead.\nEndpoint Permission: Admin, Non-Signing Admin, Signer, Approver.\n\nOperation ID: setUsdcGatewayDepositAutomation\nDocs: https://docs.fireblocks.com/api/swagger-ui/#/Vaults/setUsdcGatewayDepositAutomation'
 
   static enableJsonFlag = false
 
@@ -25,12 +25,12 @@ export default class SetUsdcGatewayDepositAutomationBeta extends FireblocksBaseC
 
   static method = 'POST'
   static path = '/v1/vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation'
-  static operationId = 'setUsdcGatewayDepositAutomationBeta'
+  static operationId = 'setUsdcGatewayDepositAutomation'
   static isEa = false
   static responseHeaders: string[] = ["X-Request-ID"]
 
   async run(): Promise<unknown> {
-    const {flags} = await this.parse(SetUsdcGatewayDepositAutomationBeta)
+    const {flags} = await this.parse(SetUsdcGatewayDepositAutomation)
 
     let body: Record<string, unknown> | undefined
     if (flags.data) {
